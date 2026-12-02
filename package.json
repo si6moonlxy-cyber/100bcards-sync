@@ -10,10 +10,10 @@
     "test:core": "node --test test/core.test.mjs"
   },
   "devDependencies": {
-    "jsdom": "^31.0.1"
+    "jsdom": "^27.4.0"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0"
   },
   "license": "MIT"
 }

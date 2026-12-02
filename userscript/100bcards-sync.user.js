@@ -1,11 +1,13 @@
 // ==UserScript==
 // @name         1000亿分之一 · 存档互通
 // @name:en      1 in 100 Billion · Save Sync
-// @namespace    https://github.com/your-name/100bcards-sync
+// @namespace    https://github.com/si6moonlxy-cyber/100bcards-sync
 // @version      1.0.1
 // @description  导出 / 导入 100bcards.com 存档，并可用私有 GitHub Gist 在电脑和手机之间同步进度
-// @author       100bcards-sync contributors
+// @author       si6moonlxy-cyber
 // @license      MIT
+// @downloadURL  https://raw.githubusercontent.com/si6moonlxy-cyber/100bcards-sync/main/userscript/100bcards-sync.user.js
+// @updateURL    https://raw.githubusercontent.com/si6moonlxy-cyber/100bcards-sync/main/userscript/100bcards-sync.user.js
 // @match        https://100bcards.com/*
 // @match        https://www.100bcards.com/*
 // @run-at       document-idle
