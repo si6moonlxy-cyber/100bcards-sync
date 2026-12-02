@@ -2,7 +2,7 @@
 // @name         1000亿分之一 · 存档互通
 // @name:en      1 in 100 Billion · Save Sync
 // @namespace    https://github.com/your-name/100bcards-sync
-// @version      1.0.0
+// @version      1.0.1
 // @description  导出 / 导入 100bcards.com 存档，并可用私有 GitHub Gist 在电脑和手机之间同步进度
 // @author       100bcards-sync contributors
 // @license      MIT
@@ -10,6 +10,7 @@
 // @match        https://www.100bcards.com/*
 // @run-at       document-idle
 // @grant        GM_xmlhttpRequest
+// @grant        GM_download
 // @connect      api.github.com
 // @connect      gist.githubusercontent.com
 // @noframes
@@ -723,14 +724,38 @@
     const blob = new Blob([out.text], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const d = new Date();
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = '100bcards-save-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) +
+    const name = '100bcards-save-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) +
       '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + '.json';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    const release = function () { setTimeout(function () { URL.revokeObjectURL(url); }, 5000); };
+    const clickAnchor = function () {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+    // 安卓 Firefox 会忽略 <a download> 的 blob 下载，优先走 Tampermonkey 的下载 API
+    let viaExtension = false;
+    if (typeof GM_download === 'function') {
+      try {
+        GM_download({
+          url: url,
+          name: name,
+          saveAs: false,
+          onload: release,
+          ontimeout: function () { clickAnchor(); release(); },
+          onerror: function () { clickAnchor(); release(); }
+        });
+        viaExtension = true;
+      } catch (e) {
+        viaExtension = false;
+      }
+    }
+    if (!viaExtension) {
+      clickAnchor();
+      release();
+    }
     logLine('已导出存档文件（' + summarize(out.save.data).cards + ' 张卡）');
     toast('已开始下载存档文件');
   }
