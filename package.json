@@ -1,6 +1,6 @@
 {
   "name": "100bcards-sync",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "在电脑和手机之间同步 100bcards.com（1000亿分之一）的本地存档：导出 / 导入 + 私有 GitHub Gist 云同步",

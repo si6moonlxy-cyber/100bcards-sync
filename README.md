@@ -254,3 +254,5 @@ Gist 有历史版本（右上角 Revisions），可以找回；本机也保留 3
 ## License
 
 [MIT](LICENSE)
+
+更新记录见 [CHANGELOG.md](CHANGELOG.md)。
