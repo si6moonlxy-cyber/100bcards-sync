@@ -2,8 +2,9 @@
 // @name         1000亿分之一 · 存档互通
 // @name:en      1 in 100 Billion · Save Sync
 // @namespace    https://github.com/si6moonlxy-cyber/100bcards-sync
-// @version      1.0.1
+// @version      1.0.2
 // @description  导出 / 导入 100bcards.com 存档，并可用私有 GitHub Gist 在电脑和手机之间同步进度
+// @description:en Export and import 100bcards.com saves, with optional sync between desktop and mobile through your own secret GitHub Gist.
 // @author       si6moonlxy-cyber
 // @license      MIT
 // @downloadURL  https://raw.githubusercontent.com/si6moonlxy-cyber/100bcards-sync/main/userscript/100bcards-sync.user.js

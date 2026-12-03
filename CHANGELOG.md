@@ -1,5 +1,9 @@
 # 更新记录
 
+## v1.0.2 — 2026-12-03
+
+- 补充英文脚本简介 `@description:en`，修复 Greasy Fork 从 URL 导入时的英文简介校验失败
+
 ## v1.0.1 — 2026-12-02
 
 - 修复：安卓 Firefox 上「导出文件」没有任何反应（`<a download>` 触发的 blob 下载被忽略），改为优先调用 Tampermonkey 的 `GM_download`，失败时回退到普通下载
